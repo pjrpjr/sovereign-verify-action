@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pjrpjr/sovereign-verify-action/schemas/sarif-2.1.0-subset.schema.json",
+  "title": "OASIS SARIF 2.1.0 GitHub Code Scanning Contract for sovereign-verify-action",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "version", "runs"],
+  "properties": {
+    "$schema": {
+      "const": "https://json.schemastore.org/sarif-2.1.0.json"
+    },
+    "version": {
+      "const": "2.1.0"
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "results", "invocations", "properties"],
+        "properties": {
+          "tool": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["driver"],
+            "properties": {
+              "driver": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "version", "informationUri", "rules"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "version": { "type": "string", "minLength": 1 },
+                  "informationUri": { "type": "string", "pattern": "^https://" },
+                  "rules": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "name",
+                        "shortDescription",
+                        "fullDescription",
+                        "helpUri",
+                        "defaultConfiguration",
+                        "properties"
+                      ],
+                      "properties": {
+                        "id": { "type": "string", "minLength": 1 },
+                        "name": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+                        "shortDescription": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["text"],
+                          "properties": { "text": { "type": "string", "minLength": 1 } }
+                        },
+                        "fullDescription": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["text"],
+                          "properties": { "text": { "type": "string", "minLength": 1 } }
+                        },
+                        "helpUri": { "type": "string", "pattern": "^https://" },
+                        "defaultConfiguration": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["level"],
+                          "properties": {
+                            "level": { "type": "string", "enum": ["error", "warning", "note", "none"] }
+                          }
+                        },
+                        "properties": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": ["tags", "precision"],
+                          "properties": {
+                            "tags": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": { "type": "string", "minLength": 1 }
+                            },
+                            "precision": { "type": "string", "minLength": 1 }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ruleId",
+                "ruleIndex",
+                "level",
+                "message",
+                "locations",
+                "partialFingerprints",
+                "properties"
+              ],
+              "properties": {
+                "ruleId": { "type": "string", "minLength": 1 },
+                "ruleIndex": { "type": "integer", "minimum": 0 },
+                "level": { "type": "string", "enum": ["error", "warning", "note", "none"] },
+                "message": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["text"],
+                  "properties": { "text": { "type": "string", "minLength": 1 } }
+                },
+                "locations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["physicalLocation"],
+                    "properties": {
+                      "physicalLocation": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["artifactLocation", "region"],
+                        "properties": {
+                          "artifactLocation": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["uri"],
+                            "properties": {
+                              "uri": { "type": "string", "minLength": 1 }
+                            }
+                          },
+                          "region": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["startLine"],
+                            "properties": {
+                              "startLine": { "type": "integer", "minimum": 1 }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "partialFingerprints": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["primaryLocationLineHash"],
+                  "properties": {
+                    "primaryLocationLineHash": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{32}$"
+                    }
+                  }
+                },
+                "properties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "adapter",
+                    "verdict",
+                    "blocker",
+                    "verify_reason",
+                    "merkle_root",
+                    "payload_sha256",
+                    "cert_id"
+                  ],
+                  "properties": {
+                    "adapter": { "type": "string", "minLength": 1 },
+                    "verdict": { "type": "string", "minLength": 1 },
+                    "blocker": { "type": "string", "minLength": 1 },
+                    "verify_reason": { "type": "string" },
+                    "merkle_root": { "type": "string", "pattern": "^([0-9a-f]{64})?$" },
+                    "payload_sha256": { "type": "string", "pattern": "^([0-9a-f]{64})?$" },
+                    "cert_id": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "invocations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["executionSuccessful", "exitCode", "endTimeUtc", "properties"],
+              "properties": {
+                "executionSuccessful": { "type": "boolean" },
+                "exitCode": { "type": "integer", "minimum": 0 },
+                "endTimeUtc": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+                },
+                "properties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "mode",
+                    "all_passed",
+                    "verdict",
+                    "adapters_checked",
+                    "adapters_passed",
+                    "adapters_failed"
+                  ],
+                  "properties": {
+                    "mode": { "type": "string", "enum": ["seal", "verify-bundle"] },
+                    "all_passed": { "type": "boolean" },
+                    "verdict": { "type": "string", "minLength": 1 },
+                    "adapters_checked": { "type": "integer", "minimum": 1 },
+                    "adapters_passed": { "type": "integer", "minimum": 0 },
+                    "adapters_failed": { "type": "integer", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "summarySchemaVersion",
+              "mode",
+              "allPassed",
+              "verdict",
+              "merkleRoot",
+              "payloadSha256"
+            ],
+            "properties": {
+              "summarySchemaVersion": { "const": "sovereign.summary.v1" },
+              "mode": { "type": "string", "enum": ["seal", "verify-bundle"] },
+              "allPassed": { "type": "boolean" },
+              "verdict": { "type": "string", "minLength": 1 },
+              "merkleRoot": { "type": "string", "pattern": "^([0-9a-f]{64})?$" },
+              "payloadSha256": { "type": "string", "pattern": "^([0-9a-f]{64})?$" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

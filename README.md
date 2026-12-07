@@ -10,6 +10,27 @@
   with:
     adapter: eu-cra          # eu-ai-act | eu-dora | eu-cbam | eu-cra | eu-nis2 | sec-cyber-8k | 48e-macr | eu-ppwr | dd2vm | nsa-idr | all-demo
     input-file: compliance/package.json
+    sarif-file: sovereign.sarif.json
+    summary-json-file: sovereign-summary.json
+```
+
+### Offline Attestation Bundle Verification (Fail-Closed)
+
+```yaml
+- name: Verify Signed Attestation Bundle Offline
+  uses: pjrpjr/sovereign-verify-action@v1
+  with:
+    adapter: eu-cra
+    verify-bundle: attestations/eu-cra-bundle.json
+    sarif-file: sovereign-verify.sarif.json
+```
+
+Tampered payloads, forged Ed25519 signatures, broken RFC 3161 TSA imprints, or self-cosigned keys always fail closed with exit code `2` and emit a SARIF 2.1.0 finding (`SOV/crypto/bundle-tampered`).
+
+## Running the Zero-Dep Test Suite
+
+```bash
+python3 -W error::ResourceWarning -m unittest discover -s tests -v
 ```
 
 ## Supported Statutory Gates (`0` External `pip` Dependencies)

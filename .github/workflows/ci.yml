@@ -12,7 +12,19 @@ jobs:
           adapter: all-demo
           fail-on-block: "true"
           write-summary: "true"
+          sarif-file: sovereign-report.sarif.json
+          summary-json-file: sovereign-summary.json
       - name: Assert Outputs
         run: |
           test "${{ steps.gate.outputs.passed }}" = "true"
+          test -f "${{ steps.gate.outputs.sarif_file }}"
+          test -f "${{ steps.gate.outputs.summary_json_file }}"
           echo "VERIFIED: ${{ steps.gate.outputs.verdict }}"
+
+  end-to-end-test-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run End-to-End Fixture, Contract & SARIF/JSON Schema Tests
+        run: |
+          python3 -W error::ResourceWarning -m unittest discover -s tests -v

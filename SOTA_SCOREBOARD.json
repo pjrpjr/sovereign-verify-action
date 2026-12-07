@@ -1,0 +1,28 @@
+{
+  "mission_id": "MAINLINE-M06-SOVEREIGN-VERIFY-ACTION",
+  "repo_url": "https://github.com/pjrpjr/sovereign-verify-action.git",
+  "updated_utc": "2026-12-07T06:35:00Z",
+  "model": "gemini-4-neon-xhigh",
+  "tests_passed": 24,
+  "tests_total": 24,
+  "external_receipts_sha256": "baa6edd64a3e95b0380d2db7b7afdfb48109decf56736825b1b6c4f07327042b",
+  "measured_metrics": {
+    "unittest_tests_passed": 24,
+    "unittest_tests_total": 24,
+    "pytest_subtests_passed": 73,
+    "skipped_tests": 0,
+    "resource_warnings": 0,
+    "unittest_duration_seconds": 22.02,
+    "pytest_duration_seconds": 18.2,
+    "adapters_verified_roundtrip": 10,
+    "static_fixtures_count": 15,
+    "tampered_bundle_fail_closed_exit_code": 2,
+    "action_yml_inputs_verified": 7,
+    "action_yml_outputs_verified": 6,
+    "pre_commit_hooks_verified": 3,
+    "json_schemas_validated": 2,
+    "external_pip_dependencies": 0
+  },
+  "verdict": "PASS_VERIFIED",
+  "next_wave_action": "Open PR from cloud/mainline-m06-sovereign-verify-action into main, verify GitHub Actions CI green on both jobs (verify-all-10-adapters + end-to-end-test-suite), wire github/codeql-action/upload-sarif@v3 in consumer templates, and tag v1.1.0."
+}

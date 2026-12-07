@@ -13,6 +13,10 @@ inputs:
     description: "Optional path to JSON compliance package (omit to run built-in statutory reference check)"
     required: false
     default: ""
+  verify-bundle:
+    description: "Optional path to a signed attestation bundle JSON to verify offline (fail-closed)"
+    required: false
+    default: ""
   fail-on-block:
     description: "Fail the GitHub Actions job (exit 2) when a statutory blocker is detected"
     required: false
@@ -21,6 +25,14 @@ inputs:
     description: "Write audit verdict table & Merkle root to GITHUB_STEP_SUMMARY"
     required: false
     default: "true"
+  sarif-file:
+    description: "Optional output path to write a SARIF 2.1.0 compliance and tamper report"
+    required: false
+    default: ""
+  summary-json-file:
+    description: "Optional output path to write the canonical sovereign.summary.v1 JSON report"
+    required: false
+    default: ""
 outputs:
   passed:
     description: "true if all statutory compliance gates passed"
@@ -34,6 +46,12 @@ outputs:
   payload_sha256:
     description: "Canonical Ed25519-signed payload SHA-256"
     value: ${{ steps.run.outputs.payload_sha256 }}
+  sarif_file:
+    description: "Path to generated SARIF 2.1.0 report file (empty if sarif-file input not set)"
+    value: ${{ steps.run.outputs.sarif_file }}
+  summary_json_file:
+    description: "Path to generated canonical JSON summary file (empty if summary-json-file input not set)"
+    value: ${{ steps.run.outputs.summary_json_file }}
 runs:
   using: "composite"
   steps:
@@ -42,7 +60,10 @@ runs:
       env:
         SOV_ADAPTER: ${{ inputs.adapter }}
         SOV_INPUT_FILE: ${{ inputs.input-file }}
+        SOV_VERIFY_BUNDLE: ${{ inputs.verify-bundle }}
         SOV_FAIL_ON_BLOCK: ${{ inputs.fail-on-block }}
         SOV_WRITE_SUMMARY: ${{ inputs.write-summary }}
+        SOV_SARIF_FILE: ${{ inputs.sarif-file }}
+        SOV_SUMMARY_JSON_FILE: ${{ inputs.summary-json-file }}
       run: |
         python3 -W error::ResourceWarning "${{ github.action_path }}/sovereign_action_runner.py"

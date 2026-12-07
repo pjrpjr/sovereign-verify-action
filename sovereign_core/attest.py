@@ -141,6 +141,8 @@ def sign_attestation(
 
 def verify_attestation(cert: dict[str, Any]) -> tuple[bool, str]:
     """Independently verify payload integrity and Ed25519 cryptographic signature."""
+    if not isinstance(cert, dict):
+        return False, "invalid_cert_type"
     required = (
         "schema",
         "cert_id",
