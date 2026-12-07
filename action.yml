@@ -1,0 +1,48 @@
+name: "Sovereign Compliance & FinOps Gate (Zero-Dep Ed25519)"
+description: "Fail-closed pure Python stdlib CI/CD gate for EU AI Act, DORA, NIS2, CRA SBOM, CBAM, PPWR, SEC Cyber 8-K, OBBBA 48E, HIPAA NSA & Datadog-to-MetricsQL."
+author: "pjrpjr"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  adapter:
+    description: "Adapter to run: eu-ai-act | eu-dora | eu-cbam | eu-cra | eu-nis2 | sec-cyber-8k | 48e-macr | eu-ppwr | dd2vm | nsa-idr | all-demo"
+    required: false
+    default: "all-demo"
+  input-file:
+    description: "Optional path to JSON compliance package (omit to run built-in statutory reference check)"
+    required: false
+    default: ""
+  fail-on-block:
+    description: "Fail the GitHub Actions job (exit 2) when a statutory blocker is detected"
+    required: false
+    default: "true"
+  write-summary:
+    description: "Write audit verdict table & Merkle root to GITHUB_STEP_SUMMARY"
+    required: false
+    default: "true"
+outputs:
+  passed:
+    description: "true if all statutory compliance gates passed"
+    value: ${{ steps.run.outputs.passed }}
+  verdict:
+    description: "Canonical compliance verdict string"
+    value: ${{ steps.run.outputs.verdict }}
+  merkle_root:
+    description: "Deterministic SHA-256 Merkle root or payload hash"
+    value: ${{ steps.run.outputs.merkle_root }}
+  payload_sha256:
+    description: "Canonical Ed25519-signed payload SHA-256"
+    value: ${{ steps.run.outputs.payload_sha256 }}
+runs:
+  using: "composite"
+  steps:
+    - id: run
+      shell: bash
+      env:
+        SOV_ADAPTER: ${{ inputs.adapter }}
+        SOV_INPUT_FILE: ${{ inputs.input-file }}
+        SOV_FAIL_ON_BLOCK: ${{ inputs.fail-on-block }}
+        SOV_WRITE_SUMMARY: ${{ inputs.write-summary }}
+      run: |
+        python3 -W error::ResourceWarning "${{ github.action_path }}/sovereign_action_runner.py"

@@ -1,0 +1,18 @@
+name: Sovereign Compliance Gate CI
+on: [push, pull_request]
+jobs:
+  verify-all-10-adapters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run All 10 Zero-Dep Statutory Compliance Gates
+        id: gate
+        uses: ./
+        with:
+          adapter: all-demo
+          fail-on-block: "true"
+          write-summary: "true"
+      - name: Assert Outputs
+        run: |
+          test "${{ steps.gate.outputs.passed }}" = "true"
+          echo "VERIFIED: ${{ steps.gate.outputs.verdict }}"

@@ -1,0 +1,126 @@
+# Vector BYOC Shadow Router — Track 1B Datadog Renewal Deterrent
+#
+# ZERO-BACKPRESSURE PRODUCTION SAFETY CONTRACT:
+#   1. Upstream Datadog Agent MUST dual-ship logs with `"is_reliable":false`
+#      so production log pipelines NEVER stall if the shadow VPC node is congested:
+#      DD_LOGS_CONFIG_ADDITIONAL_ENDPOINTS='[{"api_key":"shadow-deterrent-vpc-only","host":"<SHADOW_VPC_HOST>","port":10518,"use_ssl":false,"is_reliable":false}]'
+#   2. Every sink below enforces `buffer.when_full: drop_newest` and short HTTP timeouts
+#      so Vector drops shadow overflow immediately instead of backpressuring agents.
+
+api:
+  enabled: true
+  address: 0.0.0.0:8686
+
+sources:
+  datadog_logs:
+    type: datadog_agent
+    address: 0.0.0.0:10518
+    multiple_outputs: false
+    store_api_key: false
+    acknowledgements:
+      enabled: false
+
+  datadog_metrics:
+    type: datadog_agent
+    address: 0.0.0.0:8282
+    multiple_outputs: false
+    store_api_key: false
+    acknowledgements:
+      enabled: false
+
+transforms:
+  dd_logs_normalize:
+    type: remap
+    inputs:
+      - datadog_logs
+    source: |
+      .shadow_ingested = true
+      .shadow_non_blocking_contract = s'{"is_reliable":false}'
+      if !exists(.ddsource) { .ddsource = "vector-shadow" }
+
+  dd_metrics_to_v1_series:
+    type: metric_to_log
+    inputs:
+      - datadog_metrics
+    metric_tag_values: single
+
+  dd_metrics_pack_series:
+    type: remap
+    inputs:
+      - dd_metrics_to_v1_series
+    source: |
+      ts = to_unix_timestamp(parse_timestamp!(.timestamp, "%+")) ?? to_unix_timestamp(now())
+      val = 0.0
+      metric_type = "gauge"
+      if exists(.gauge.value) {
+        val = to_float!(.gauge.value)
+        metric_type = "gauge"
+      } else if exists(.counter.value) {
+        val = to_float!(.counter.value)
+        metric_type = "count"
+      }
+      tag_list = []
+      if is_object(.tags) {
+        for_each(object!(.tags)) -> |k, v| {
+          tag_list = push(tag_list, join!([k, to_string!(v)], ":"))
+        }
+      }
+      . = {
+        "series": [
+          {
+            "metric": string!(.name),
+            "points": [[ts, val]],
+            "type": metric_type,
+            "tags": tag_list
+          }
+        ]
+      }
+
+sinks:
+  victorialogs_datadog:
+    type: http
+    inputs:
+      - dd_logs_normalize
+    uri: "http://victorialogs:9428/insert/datadog/api/v2/logs"
+    method: post
+    compression: gzip
+    encoding:
+      codec: json
+    request:
+      timeout_secs: 5
+      retry_attempts: 1
+      headers:
+        Content-Type: "application/json"
+        DD-API-KEY: "shadow-deterrent-vpc-only"
+    batch:
+      max_bytes: 1048576
+      timeout_secs: 2
+    buffer:
+      type: memory
+      max_events: 10000
+      when_full: drop_newest
+
+  victoriametrics_datadog:
+    type: http
+    inputs:
+      - dd_metrics_pack_series
+    uri: "http://victoriametrics:8428/datadog/api/v1/series"
+    method: post
+    compression: gzip
+    encoding:
+      codec: json
+    framing:
+      method: newline_delimited
+    request:
+      timeout_secs: 5
+      retry_attempts: 1
+      headers:
+        Content-Type: "application/json"
+        DD-API-KEY: "shadow-deterrent-vpc-only"
+    batch:
+      max_events: 1
+      timeout_secs: 2
+    buffer:
+      type: memory
+      max_events: 10000
+      when_full: drop_newest

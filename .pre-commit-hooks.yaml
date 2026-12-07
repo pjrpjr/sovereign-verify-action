@@ -1,0 +1,21 @@
+- id: sovereign-verify-cra-sbom
+  name: Sovereign EU CRA (EU) 2024/2847 SBOM & Art. 14 Gate
+  description: Zero-dependency pure-stdlib EU Cyber Resilience Act SBOM & KEV compliance check
+  entry: python3 sovereign_action_runner.py --adapter eu-cra
+  language: python
+  pass_filenames: false
+  always_run: true
+- id: sovereign-verify-ai-act
+  name: Sovereign EU AI Act Annex IV & Art. 12 Log Gate
+  description: Zero-dependency pure-stdlib EU AI Act Art. 5 & Annex IV compliance check
+  entry: python3 sovereign_action_runner.py --adapter eu-ai-act
+  language: python
+  pass_filenames: false
+  always_run: true
+- id: sovereign-verify-sec-8k
+  name: Sovereign US SEC Form 8-K Item 1.05 Gate
+  description: Zero-dependency pure-stdlib SEC 4-business-day cybersecurity disclosure check
+  entry: python3 sovereign_action_runner.py --adapter sec-cyber-8k
+  language: python
+  pass_filenames: false
+  always_run: true
