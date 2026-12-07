@@ -1,0 +1,77 @@
+{
+  "schema": "sovereign.attest.v1",
+  "cert_id": "DATADOG_DETERRENT-85FC73E57A8D",
+  "adapter": "datadog_deterrent",
+  "subject": "FixtureCorp",
+  "issued_at": "2026-12-07T06:29:17Z",
+  "nonce": "",
+  "key_fingerprint": "b95b3a73a7f9bfa2",
+  "payload_sha256": "85fc73e57a8d3fdd00c1083a2f05550615364105abf20d381e6a775bab2350c5",
+  "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAWgMkIfkgwK8tzl2lxQXH8NwOSaafb2/CsMw31jz1drk=\n-----END PUBLIC KEY-----\n",
+  "payload": {
+    "company": "FixtureCorp",
+    "parity_pct": 100.0,
+    "coverage": {
+      "total_queries": 1,
+      "mapped_queries": 1,
+      "unmapped_queries": 0,
+      "coverage_pct": 100.0,
+      "total_monitors": 1,
+      "mapped_monitors": 1,
+      "unmapped_monitors": 0,
+      "monitor_coverage_pct": 100.0,
+      "total_dashboards": 0,
+      "total_dashboard_queries": 0,
+      "mapped_dashboard_queries": 0,
+      "unmapped_dashboard_queries": 0,
+      "dashboard_coverage_pct": 100.0
+    },
+    "unmapped_count": 0,
+    "unmapped_functions": [],
+    "economics": {
+      "company": "FixtureCorp",
+      "annual_dd_usd": 300000.0,
+      "logs_metrics_share": 0.65,
+      "addressable_logs_metrics_usd": 195000.0,
+      "residual_dd_usd": 105000.0,
+      "option_a_discount_pct_range": [
+        45,
+        50
+      ],
+      "option_a_annual_savings_low_usd": 135000.0,
+      "option_a_annual_savings_high_usd": 150000.0,
+      "option_a_renewed_cost_range_usd": [
+        150000.0,
+        165000.0
+      ],
+      "option_b_byoc_cut_pct_on_logs_metrics": 85,
+      "option_b_byoc_infra_usd": 29250.0,
+      "option_b_annual_savings_usd": 165750.0,
+      "option_b_post_cutover_total_usd": 134250.0,
+      "option_b_blended_bill_cut_pct": 55.2,
+      "option_b_full_stack_85pct_savings_usd": 255000.0,
+      "fixed_fee_band_usd": [
+        5000,
+        15000
+      ],
+      "recommended_fixed_fee_usd": 10000,
+      "payback_days_at_45pct_discount": 27,
+      "roi_multiple_negotiate_45pct": 13.5,
+      "roi_multiple_byoc_85pct": 16.6
+    },
+    "deploy_safety_gate": {
+      "passed": true,
+      "checks": {
+        "vector_has_is_reliable_false": true,
+        "shadow_env_has_is_reliable_false": true,
+        "vector_routes_victorialogs_dd_v2": true,
+        "vector_routes_victoriametrics_dd_v1": true,
+        "vector_drop_newest_backpressure_guard": true,
+        "compose_has_full_byoc_stack": true
+      }
+    },
+    "non_blocking_contract": "\"is_reliable\":false"
+  },
+  "envelope_sha256": "a0b650ae59f4c144a1565273d2778324876749d332ec5c09f058f7063d95ce0a",
+  "signature_b64": "B8cbILKoA4z/EtdPAb5WuazW1mzxwu/9y23g8kIRYUemDNhsH76P8shwCuW4j0R+wssRJUJhHbD36vpRJXoNBg=="
+}

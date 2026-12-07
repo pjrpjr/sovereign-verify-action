@@ -1,0 +1,62 @@
+{
+  "schema": "sovereign.cosign.v1",
+  "status": "BILATERAL_COSIGNED",
+  "cert_id": "EU_CRA_SBOM_SEAL-62FEC50A4767",
+  "adapter": "eu_cra_sbom_seal",
+  "subject": "prod:GRID-EDGE-GW-4200|ver:4.2.0-eu|class:IMPORTANT_CLASS_I",
+  "issued_at": "2026-12-07T06:32:34Z",
+  "nonce": "SELF-COSIGN-FIXTURE|184cb26db088d29555afc71ab785281796f3340b0b644c94053ae51b90e0128c",
+  "payload_sha256": "62fec50a4767bf2a89dfd16771dc09f8e6fa9cbf60b26d601aec1b877202d595",
+  "expected_counterparty_role": "security_conformity_assessor",
+  "rfc3161_tsa": {
+    "schema": "rfc3161.tsq.v1",
+    "hash_algorithm": "sha256",
+    "message_imprint_sha256": "62fec50a4767bf2a89dfd16771dc09f8e6fa9cbf60b26d601aec1b877202d595",
+    "tsq_der_b64": "MDkCAQEwMTANBglghkgBZQMEAgEFAAQgYv7FCkdnvyqJ39FncdwJ+Ob6nL9gsm1gGuwbh3IC1ZUBAf8=",
+    "tsq_sha256": "184cb26db088d29555afc71ab785281796f3340b0b644c94053ae51b90e0128c",
+    "cert_req": true,
+    "nonce_hex": null,
+    "created_at": "2026-12-07T06:32:34Z",
+    "tsr_der_b64": null,
+    "tsa_url": null
+  },
+  "primary": {
+    "role": "product_manufacturer",
+    "key_fingerprint": "fa2ba1eb809b3a6f",
+    "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAAQrAWf4rVz2uPzixUL21A+2L2iFgJx9VMaY0RVAjlto=\n-----END PUBLIC KEY-----\n",
+    "signed_at": "2026-12-07T06:32:34Z",
+    "envelope_sha256": "9f08c178245460d3fbbbf0b635d8cb794cfb6d13d697f83ab8f28bc919175efd",
+    "signature_b64": "vk6BUsWAld03TR9wOBhNnCoS46WlpML2jUmeDOtxcawBPQbrL1zovvR4qGFd2H0iRej3pquxFH9zsmUWBmy7BA=="
+  },
+  "counterparty": {
+    "role": "security_conformity_assessor",
+    "key_fingerprint": "fa2ba1eb809b3a6f",
+    "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAAQrAWf4rVz2uPzixUL21A+2L2iFgJx9VMaY0RVAjlto=\n-----END PUBLIC KEY-----\n",
+    "signed_at": "2026-12-07T06:32:34Z",
+    "envelope_sha256": "8781995f3edc29e22d343e229a53e8815cd1f617545342696019d6c284ee9979",
+    "signature_b64": "sIdzLL5pAI7skmy6mScdBiP5eriYJYb2O9MMMPqC04F0BbVdJnXwIhHNmYBEgYj0/Dsb4RicJYG7CaNk+6P5DQ=="
+  },
+  "payload": {
+    "schema_version": "eu.cra.2024_2847.sbom_doc.v1",
+    "regulation": "Regulation (EU) 2024/2847 (EU Cyber Resilience Act)",
+    "product_id": "GRID-EDGE-GW-4200",
+    "product_version": "4.2.0-eu",
+    "product_class": "IMPORTANT_CLASS_I",
+    "conformity_module": "MODULE_A_HARMONISED_STD",
+    "notified_body_id": "",
+    "support_period_months": 72,
+    "sbom_format": "CycloneDX/1.5",
+    "sbom_component_count": 3,
+    "sbom_merkle_root": "3cc7335fb80e1c22a4ab3e31e813dae305db594472d692c85afda32a58593110",
+    "sbom_raw_sha256": "460452a021eef31a95e5d84645dba9a760c04a4a6ad7c83cb4345b52f2ccae2a",
+    "unpatched_kev_count": 0,
+    "art14_incidents_evaluated": 1,
+    "art14_sla_pass": true,
+    "tier1_max_fine_eur": 15000000,
+    "tier1_max_turnover_pct": 2.5,
+    "retention_years": 10,
+    "annex_v_doc_sha256": "761b8a6e759f1a6b13e50d2135991fb03d7988da1769b2b5427c7a7c05889f6f",
+    "annex_v_missing_fields_cnt": 0,
+    "cra_pass": true
+  }
+}

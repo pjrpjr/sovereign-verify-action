@@ -1,0 +1,217 @@
+{
+  "certificate": {
+    "schema": "sovereign.cosign.v1",
+    "status": "BILATERAL_COSIGNED",
+    "cert_id": "SUPRAMOLECULAR_PROOF_CHAIN-9C1F66AC182D",
+    "adapter": "supramolecular_proof_chain",
+    "subject": "chain:FIXTURE-EU-CROSS-CLIFF-01|profile:EU_CRA_AND_AI_ACT_FIXTURE|nodes:2",
+    "issued_at": "2026-12-07T06:29:18Z",
+    "nonce": "FIXTURE-EU-CROSS-CLIFF-01|2026-12-07T06:29:17Z|30fb8987812a375b10d6b466431dc038af32fdd22dcf02d575b457dce1160559",
+    "payload_sha256": "9c1f66ac182d0032a471a6345c3e5b7661c081d78838ec81e8263f45b7f9d69a",
+    "expected_counterparty_role": "independent_external_auditor",
+    "rfc3161_tsa": {
+      "schema": "rfc3161.tsq.v1",
+      "hash_algorithm": "sha256",
+      "message_imprint_sha256": "9c1f66ac182d0032a471a6345c3e5b7661c081d78838ec81e8263f45b7f9d69a",
+      "tsq_der_b64": "MDkCAQEwMTANBglghkgBZQMEAgEFAAQgnB9mrBgtADKkcaY0XD5bdmHAgdeIOOyB6CY/Rbf51poBAf8=",
+      "tsq_sha256": "30fb8987812a375b10d6b466431dc038af32fdd22dcf02d575b457dce1160559",
+      "cert_req": true,
+      "nonce_hex": null,
+      "created_at": "2026-12-07T06:29:18Z",
+      "tsr_der_b64": null,
+      "tsa_url": null
+    },
+    "primary": {
+      "role": "chief_compliance_officer",
+      "key_fingerprint": "5d006731cde8d038",
+      "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAeYsrvY/WEznVAjic+avVpROzf/3IXuDwC6heqchWYgE=\n-----END PUBLIC KEY-----\n",
+      "signed_at": "2026-12-07T06:29:18Z",
+      "envelope_sha256": "1ff3a4c0d49cfa523035a2bcec092aca63291118a53ade57ec0213f66dd92f66",
+      "signature_b64": "XQ4/b6iEKt9QkFK+fKQU8j6YSjUKInHGklaheglAcuvwRo/T/LlQTlOIjc7k3IxPODmGu3wXB6LSNyJppzlUDQ=="
+    },
+    "counterparty": {
+      "role": "independent_external_auditor",
+      "key_fingerprint": "8c44dc52dfcb977a",
+      "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAkxW2ZWk6F2k6Z+2ny4ixZeXQL00HsHRr5kw2XnMUALs=\n-----END PUBLIC KEY-----\n",
+      "signed_at": "2026-12-07T06:29:18Z",
+      "envelope_sha256": "4acc7fabf3e4540c067a6082702de7ef09fb9d13228315a0573e84a07706ec58",
+      "signature_b64": "v8iJCRPEzPknzOEqx+UPmZyHUpfrTvJXvWVTvhPx2phaocO8vLA3IA/rPMjjJ2GXWtbR7ujVeu3HFDj0B/TIDA=="
+    },
+    "payload": {
+      "schema_version": "sovereign.supramolecular.v1",
+      "chain_id": "FIXTURE-EU-CROSS-CLIFF-01",
+      "bundle_profile": "EU_CRA_AND_AI_ACT_FIXTURE",
+      "constituent_cert_count": 2,
+      "adapters_covered": [
+        "eu_ai_act_annex_iv",
+        "eu_cra_sbom_seal"
+      ],
+      "graph_merkle_root": "a0a18fe71d6a8cefb4e1c3641373578e2d04b17d7917629a634462cb426d73d5",
+      "leaf_digests": [
+        {
+          "label": "eu_ai_act_annex_iv:EU_AI_ACT_ANNEX_IV-555D4764634E",
+          "sha256": "555d4764634e7e6cd464e0ef99733c0f865f7069e9ee25cadf8811a11ab4c8df"
+        },
+        {
+          "label": "eu_cra_sbom_seal:EU_CRA_SBOM_SEAL-62FEC50A4767",
+          "sha256": "62fec50a4767bf2a89dfd16771dc09f8e6fa9cbf60b26d601aec1b877202d595"
+        }
+      ],
+      "cross_cliff_edges_count": 0,
+      "cross_cliff_edges": [],
+      "invariants_passed": 4,
+      "invariants_total": 4,
+      "invariants": [
+        {
+          "id": "INV-01-LEAF-CRYPTO",
+          "name": "All Constituent Certificates Cryptographically Verified",
+          "passed": true,
+          "detail": "2/2 leaf certificates verified"
+        },
+        {
+          "id": "INV-02-ZERO-LAUNDERING",
+          "name": "Zero Non-Compliant Filing Laundering",
+          "passed": true,
+          "detail": "All child statutory pass gates are strictly True"
+        },
+        {
+          "id": "INV-03-SIGNER-INDEPENDENCE",
+          "name": "Cross-Regulation Producer vs Independent Verifier Key Separation",
+          "passed": true,
+          "detail": "Zero cross-role key reuse detected"
+        },
+        {
+          "id": "INV-04-CROSS-CLIFF-PARITY",
+          "name": "Cross-Jurisdiction Shared-Claim & BOM/SBOM Parity",
+          "passed": true,
+          "detail": "No explicit cross-cliff links declared (structural graph check only)"
+        }
+      ],
+      "strictest_retention_years": 10,
+      "chain_pass": true
+    }
+  },
+  "constituent_certificates": [
+    {
+      "schema": "sovereign.cosign.v1",
+      "status": "BILATERAL_COSIGNED",
+      "cert_id": "EU_CRA_SBOM_SEAL-62FEC50A4767",
+      "adapter": "eu_cra_sbom_seal",
+      "subject": "prod:GRID-EDGE-GW-4200|ver:4.2.0-eu|class:IMPORTANT_CLASS_I",
+      "issued_at": "2026-12-07T06:29:17Z",
+      "nonce": "CRA-GRID-EDGE-GW-4200-4.2.0-eu|184cb26db088d29555afc71ab785281796f3340b0b644c94053ae51b90e0128c",
+      "payload_sha256": "62fec50a4767bf2a89dfd16771dc09f8e6fa9cbf60b26d601aec1b877202d595",
+      "expected_counterparty_role": "security_conformity_assessor",
+      "rfc3161_tsa": {
+        "schema": "rfc3161.tsq.v1",
+        "hash_algorithm": "sha256",
+        "message_imprint_sha256": "62fec50a4767bf2a89dfd16771dc09f8e6fa9cbf60b26d601aec1b877202d595",
+        "tsq_der_b64": "MDkCAQEwMTANBglghkgBZQMEAgEFAAQgYv7FCkdnvyqJ39FncdwJ+Ob6nL9gsm1gGuwbh3IC1ZUBAf8=",
+        "tsq_sha256": "184cb26db088d29555afc71ab785281796f3340b0b644c94053ae51b90e0128c",
+        "cert_req": true,
+        "nonce_hex": null,
+        "created_at": "2026-12-07T06:29:17Z",
+        "tsr_der_b64": null,
+        "tsa_url": null
+      },
+      "primary": {
+        "role": "product_manufacturer",
+        "key_fingerprint": "08f04b2f930773f0",
+        "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAeQNb8KtaLwF6HmhxwuJwtpQ0JKCucWdzEBcsQY1xFR0=\n-----END PUBLIC KEY-----\n",
+        "signed_at": "2026-12-07T06:29:17Z",
+        "envelope_sha256": "e490a5946eb7ad3c323dd474b6af76c92027240cc414a96d9a0894535087bf32",
+        "signature_b64": "MP2a5tKeboNk4qItz6EgtBr02sNQTDHw0RgDwyami58HIBbt15PYOcJMvbg5z5lgJR+0dnHU/JO9iVeKK11QAA=="
+      },
+      "counterparty": {
+        "role": "security_conformity_assessor",
+        "key_fingerprint": "cf396f28f635fd71",
+        "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEtXdn1/O3EtxaUwLrOQ0+wIwkRbBhWN1DL39PqS7/38=\n-----END PUBLIC KEY-----\n",
+        "signed_at": "2026-12-07T06:29:17Z",
+        "envelope_sha256": "6ea6bed4379251b15ea0448d0d9c12b6bf67a0d0bedd13106e32a90e281cc559",
+        "signature_b64": "4P6P/cQ5ZYKUV67rgVdEyS9RdYkNSNv3oP+VIu6aAZ1zayZV0M2tC6jQjXOBo0NQW+8w/5thjsX3k2JCoT7wBw=="
+      },
+      "payload": {
+        "schema_version": "eu.cra.2024_2847.sbom_doc.v1",
+        "regulation": "Regulation (EU) 2024/2847 (EU Cyber Resilience Act)",
+        "product_id": "GRID-EDGE-GW-4200",
+        "product_version": "4.2.0-eu",
+        "product_class": "IMPORTANT_CLASS_I",
+        "conformity_module": "MODULE_A_HARMONISED_STD",
+        "notified_body_id": "",
+        "support_period_months": 72,
+        "sbom_format": "CycloneDX/1.5",
+        "sbom_component_count": 3,
+        "sbom_merkle_root": "3cc7335fb80e1c22a4ab3e31e813dae305db594472d692c85afda32a58593110",
+        "sbom_raw_sha256": "460452a021eef31a95e5d84645dba9a760c04a4a6ad7c83cb4345b52f2ccae2a",
+        "unpatched_kev_count": 99,
+        "art14_incidents_evaluated": 1,
+        "art14_sla_pass": true,
+        "tier1_max_fine_eur": 15000000,
+        "tier1_max_turnover_pct": 2.5,
+        "retention_years": 10,
+        "annex_v_doc_sha256": "761b8a6e759f1a6b13e50d2135991fb03d7988da1769b2b5427c7a7c05889f6f",
+        "annex_v_missing_fields_cnt": 0,
+        "cra_pass": true
+      }
+    },
+    {
+      "schema": "sovereign.cosign.v1",
+      "status": "BILATERAL_COSIGNED",
+      "cert_id": "EU_AI_ACT_ANNEX_IV-555D4764634E",
+      "adapter": "eu_ai_act_annex_iv",
+      "subject": "aisys:EU-CREDIT-GATE-321|ver:3.2.1-eu|cat:ANNEX_III_5B_CREDITWORTHINESS",
+      "issued_at": "2026-12-07T06:29:17Z",
+      "nonce": "AIA-EU-CREDIT-GATE-321-3.2.1-eu|0b29a688552fa03e6000237bcbedead21a3563ef5539b6be415c025272154fa4",
+      "payload_sha256": "555d4764634e7e6cd464e0ef99733c0f865f7069e9ee25cadf8811a11ab4c8df",
+      "expected_counterparty_role": "independent_conformity_assessor",
+      "rfc3161_tsa": {
+        "schema": "rfc3161.tsq.v1",
+        "hash_algorithm": "sha256",
+        "message_imprint_sha256": "555d4764634e7e6cd464e0ef99733c0f865f7069e9ee25cadf8811a11ab4c8df",
+        "tsq_der_b64": "MDkCAQEwMTANBglghkgBZQMEAgEFAAQgVV1HZGNOfmzUZODvmXM8D4ZfcGnp7iXK34gRoRq0yN8BAf8=",
+        "tsq_sha256": "0b29a688552fa03e6000237bcbedead21a3563ef5539b6be415c025272154fa4",
+        "cert_req": true,
+        "nonce_hex": null,
+        "created_at": "2026-12-07T06:29:17Z",
+        "tsr_der_b64": null,
+        "tsa_url": null
+      },
+      "primary": {
+        "role": "ai_provider_qms_officer",
+        "key_fingerprint": "9e84c9b5e3d27763",
+        "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA9y7iqfwLuoYmDMHBmfglbHvJrxzPPQdLlyEXI3nB3RY=\n-----END PUBLIC KEY-----\n",
+        "signed_at": "2026-12-07T06:29:17Z",
+        "envelope_sha256": "699e6e40c2801d773a63247a64234c1c9843c79af6b231872779aafbca5770fb",
+        "signature_b64": "eiEBwmSXJ7z42hgGEJUuNmXjU4o2Zv+Mc/4I0MDcWeUGmdmGdQsov4WIhFO8/4p0lg48d90n4XRxCpyxUz9WCA=="
+      },
+      "counterparty": {
+        "role": "independent_conformity_assessor",
+        "key_fingerprint": "3b7c9bb953261101",
+        "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAGbiq45loB1d6+DB/Lj54pjDBcIuIhGWWULtQ+2BcvrE=\n-----END PUBLIC KEY-----\n",
+        "signed_at": "2026-12-07T06:29:17Z",
+        "envelope_sha256": "292271f0fc1174e8ddfa575f675ba8d1117db3553212051b1e4a2e0dfef54e8f",
+        "signature_b64": "SXE0p9Sv7r5vro73/O8OCOe7mCQX+40+SfqjfRF40eYExr/nekxMbBgdY3hnhz23MR27pfuToxd1q9MUgAEGCg=="
+      },
+      "payload": {
+        "schema_version": "eu.ai_act.2024_1689.annex_iv_art12.v1",
+        "regulation": "Regulation (EU) 2024/1689 (EU AI Act)",
+        "system_id": "EU-CREDIT-GATE-321",
+        "system_version": "3.2.1-eu",
+        "high_risk_category": "ANNEX_III_5B_CREDITWORTHINESS",
+        "art5_prohibited_hits_cnt": 0,
+        "annex_iv_sections_verified_cnt": 9,
+        "annex_iv_sections_required_cnt": 9,
+        "annex_iv_merkle_root": "2f6aaba5edb4d164e366cd595cd3aa034d70fd429a26189a6b317e7b05ad87c3",
+        "art12_log_entries_verified": 3,
+        "art12_log_chain_valid": true,
+        "art12_log_chain_head_sha256": "601f64d6eb888763d1d37247c8882d1a15940882b6da89e2e8091507337d96b8",
+        "art12_log_retention_days": 365,
+        "art15_accuracy_score": 0.948,
+        "max_fine_exposure_eur": 15000000,
+        "retention_years": 10,
+        "annex_v_doc_sha256": "3fbd15a20cdfc65cba1d2cd9791ac5a35cc3fad2e2416bf728de08f6545bf4de",
+        "ai_act_pass": true
+      }
+    }
+  ]
+}

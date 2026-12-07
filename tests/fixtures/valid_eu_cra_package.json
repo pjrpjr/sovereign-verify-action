@@ -1,0 +1,55 @@
+{
+  "product_id": "GRID-EDGE-GW-4200",
+  "product_name": "NordGrid Industrial Edge Gateway 4200",
+  "product_version": "4.2.0-eu",
+  "product_class": "IMPORTANT_CLASS_I",
+  "conformity_module": "MODULE_A_HARMONISED_STD",
+  "notified_body_id": "",
+  "support_period_months": 72,
+  "manufacturer_name_and_address": "NordGrid Systems GmbH, Siemensstr. 22, 80992 Munich, Germany",
+  "object_of_declaration": "Industrial substation telemetry & battery management gateway with signed OTA firmware",
+  "harmonised_standards": "EN 303 645, IEC 62443-4-2, ETSI EN 304 617",
+  "signatory_identity": "Dr. Katrin Hoffmann, Chief Product Security Officer, Munich, 2026-12-06",
+  "sbom": {
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "version": 1,
+    "components": [
+      {
+        "type": "library",
+        "name": "openssl",
+        "version": "3.4.1",
+        "purl": "pkg:generic/openssl@3.4.1"
+      },
+      {
+        "type": "library",
+        "name": "mbedtls",
+        "version": "3.6.2",
+        "purl": "pkg:generic/mbedtls@3.6.2"
+      },
+      {
+        "type": "firmware",
+        "name": "grid-bms-rtos",
+        "version": "4.2.0",
+        "purl": "pkg:generic/grid-bms-rtos@4.2.0"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve_id": "CVE-2026-11420",
+      "cvss_score": 9.8,
+      "actively_exploited": true,
+      "vex_status": "fixed"
+    }
+  ],
+  "art14_incidents": [
+    {
+      "incident_id": "ENISA-2026-0091",
+      "manufacturer_aware_utc": "2026-11-10T08:00:00Z",
+      "early_warning_sent_utc": "2026-11-10T18:30:00Z",
+      "vulnerability_notification_sent_utc": "2026-11-12T14:00:00Z",
+      "final_report_sent_utc": "2026-11-19T10:00:00Z"
+    }
+  ]
+}

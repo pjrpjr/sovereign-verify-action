@@ -1,0 +1,56 @@
+{
+  "schema": "sovereign.cosign.v1",
+  "status": "BILATERAL_COSIGNED",
+  "cert_id": "SEC_CYBER_8K_SEAL-A92B098D2A6A",
+  "adapter": "sec_cyber_8k_seal",
+  "subject": "cik:0001842910|ticker:ACME|inc:SEC-2026-INC-09",
+  "issued_at": "2026-12-07T06:29:17Z",
+  "nonce": "SEC8K-0001842910-SEC-2026-INC-09|02b910506af0c333065f46eddbb03bfd300ceee43f7592c9c5e9c079c00d8016",
+  "payload_sha256": "a92b098d2a6aec1c0734c294217df16a219e6ae19d946ac76a1f6b0ac5a70257",
+  "expected_counterparty_role": "outside_securities_counsel",
+  "rfc3161_tsa": {
+    "schema": "rfc3161.tsq.v1",
+    "hash_algorithm": "sha256",
+    "message_imprint_sha256": "a92b098d2a6aec1c0734c294217df16a219e6ae19d946ac76a1f6b0ac5a70257",
+    "tsq_der_b64": "zzkCAQEwMTANBglghkgBZQMEAgEFAAQgqSsJjSpq7BwHNMKUIX3xaiGeauGdlGrHah9rCsWnAlcBAf8=",
+    "tsq_sha256": "02b910506af0c333065f46eddbb03bfd300ceee43f7592c9c5e9c079c00d8016",
+    "cert_req": true,
+    "nonce_hex": null,
+    "created_at": "2026-12-07T06:29:17Z",
+    "tsr_der_b64": null,
+    "tsa_url": null
+  },
+  "primary": {
+    "role": "disclosure_committee_chair",
+    "key_fingerprint": "067cbe169bd43b68",
+    "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0KQkhoIY7R3Q2AZzFWKyrMOrz+e4OtJCNsFTp7w0egg=\n-----END PUBLIC KEY-----\n",
+    "signed_at": "2026-12-07T06:29:17Z",
+    "envelope_sha256": "90d8b55cd86dfe5241ed2987dedd823d348d02b697b8b1c5e95a12314ec44c05",
+    "signature_b64": "cwIehnvLG37oGE4WOmHMxzdQkk6+AwigiVgu+poRi/PbYrGtbeGWZyeX+mLIj+Bs79nh3W/rQZTlt4LwUwarAg=="
+  },
+  "counterparty": {
+    "role": "outside_securities_counsel",
+    "key_fingerprint": "c23279f512d3ada9",
+    "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZa+AWj2rjm+wFLjotB7cv3Vva5i4W0Tt3/p7yPA8JDQ=\n-----END PUBLIC KEY-----\n",
+    "signed_at": "2026-12-07T06:29:17Z",
+    "envelope_sha256": "15c7edddd10b8303b364fd9e87079005a3a0db5adf15abb78191ac1e4f25a069",
+    "signature_b64": "iBLGpldNVm0nQiZplTk33DuEbIxw1SJNJV1KgbGmXk0Joc8gPeGMT1UWMxO0LBRMHTvjvDqYMOXOx0Zuy96vBQ=="
+  },
+  "payload": {
+    "schema_version": "us.sec.form8k_item105.v1",
+    "regulation": "SEC Form 8-K Item 1.05 & Reg S-K Item 106 (17 CFR 229.106)",
+    "registrant_cik": "0001842910",
+    "ticker": "ACME",
+    "incident_id": "SEC-2026-INC-09",
+    "determined_material": true,
+    "assessment_window_days": 2.15,
+    "statutory_4bd_deadline": "2026-12-01",
+    "effective_deadline": "2026-12-01",
+    "ag_105c_written_delay_days": 0,
+    "filing_on_time": true,
+    "disclosure_committee_minutes_sha256": "44e1f3184c4714e1cd978b7eb6cc9ccb39411790745b7a5469bff835849157e4",
+    "evidence_merkle_root": "0c1ed4f6a4c49fa2560c38843087767c3d251bdde2d945ae928b1feffc8a601c",
+    "retention_years": 7,
+    "sec_8k_pass": true
+  }
+}

@@ -290,6 +290,8 @@ def verify_rfc3161_anchor(
     ca_file: Path | None = None,
 ) -> tuple[bool, str]:
     """Offline verify an RFC 3161 TSQ anchor (and optional TSR when CAfile is supplied)."""
+    if not isinstance(anchor, dict):
+        return False, "rfc3161_invalid_type"
     required = (
         "schema",
         "hash_algorithm",
@@ -458,6 +460,8 @@ def initiate_cosign(
 
 
 def _verify_primary_section(cert: dict[str, Any]) -> tuple[bool, str]:
+    if not isinstance(cert, dict):
+        return False, "invalid_cert_type"
     required_top = (
         "schema",
         "cert_id",
@@ -635,6 +639,8 @@ def verify_cosigned_attestation(
 
 def verify_any_attestation(cert: dict[str, Any]) -> tuple[bool, str]:
     """Dispatch verification seamlessly across `sovereign.cosign.v1` and `sovereign.attest.v1`."""
+    if not isinstance(cert, dict):
+        return False, "invalid_cert_type"
     schema = cert.get("schema")
     if schema == COSIGN_SCHEMA:
         return verify_cosigned_attestation(cert)

@@ -1,0 +1,59 @@
+{
+  "schema": "sovereign.cosign.v1",
+  "status": "BILATERAL_COSIGNED",
+  "cert_id": "EU_AI_ACT_ANNEX_IV-555D4764634E",
+  "adapter": "eu_ai_act_annex_iv",
+  "subject": "aisys:EU-CREDIT-GATE-321|ver:3.2.1-eu|cat:ANNEX_III_5B_CREDITWORTHINESS",
+  "issued_at": "2026-12-07T06:29:17Z",
+  "nonce": "AIA-EU-CREDIT-GATE-321-3.2.1-eu|0b29a688552fa03e6000237bcbedead21a3563ef5539b6be415c025272154fa4",
+  "payload_sha256": "555d4764634e7e6cd464e0ef99733c0f865f7069e9ee25cadf8811a11ab4c8df",
+  "expected_counterparty_role": "independent_conformity_assessor",
+  "rfc3161_tsa": {
+    "schema": "rfc3161.tsq.v1",
+    "hash_algorithm": "sha256",
+    "message_imprint_sha256": "555d4764634e7e6cd464e0ef99733c0f865f7069e9ee25cadf8811a11ab4c8df",
+    "tsq_der_b64": "MDkCAQEwMTANBglghkgBZQMEAgEFAAQgVV1HZGNOfmzUZODvmXM8D4ZfcGnp7iXK34gRoRq0yN8BAf8=",
+    "tsq_sha256": "0b29a688552fa03e6000237bcbedead21a3563ef5539b6be415c025272154fa4",
+    "cert_req": true,
+    "nonce_hex": null,
+    "created_at": "2026-12-07T06:29:17Z",
+    "tsr_der_b64": null,
+    "tsa_url": null
+  },
+  "primary": {
+    "role": "ai_provider_qms_officer",
+    "key_fingerprint": "9e84c9b5e3d27763",
+    "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA9y7iqfwLuoYmDMHBmfglbHvJrxzPPQdLlyEXI3nB3RY=\n-----END PUBLIC KEY-----\n",
+    "signed_at": "2026-12-07T06:29:17Z",
+    "envelope_sha256": "699e6e40c2801d773a63247a64234c1c9843c79af6b231872779aafbca5770fb",
+    "signature_b64": "eiEBwmSXJ7z42hgGEJUuNmXjU4o2Zv+Mc/4I0MDcWeUGmdmGdQsov4WIhFO8/4p0lg48d90n4XRxCpyxUz9WCA=="
+  },
+  "counterparty": {
+    "role": "independent_conformity_assessor",
+    "key_fingerprint": "3b7c9bb953261101",
+    "pub_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAGbiq45loB1d6+DB/Lj54pjDBcIuIhGWWULtQ+2BcvrE=\n-----END PUBLIC KEY-----\n",
+    "signed_at": "2026-12-07T06:29:17Z",
+    "envelope_sha256": "292271f0fc1174e8ddfa575f675ba8d1117db3553212051b1e4a2e0dfef54e8f",
+    "signature_b64": "tnE0p9Sv7r5vro73/O8OCOe7mCQX+40+SfqjfRF40eYExr/nekxMbBgdY3hnhz23MR27pfuToxd1q9MUgAEGCg=="
+  },
+  "payload": {
+    "schema_version": "eu.ai_act.2024_1689.annex_iv_art12.v1",
+    "regulation": "Regulation (EU) 2024/1689 (EU AI Act)",
+    "system_id": "EU-CREDIT-GATE-321",
+    "system_version": "3.2.1-eu",
+    "high_risk_category": "ANNEX_III_5B_CREDITWORTHINESS",
+    "art5_prohibited_hits_cnt": 0,
+    "annex_iv_sections_verified_cnt": 9,
+    "annex_iv_sections_required_cnt": 9,
+    "annex_iv_merkle_root": "2f6aaba5edb4d164e366cd595cd3aa034d70fd429a26189a6b317e7b05ad87c3",
+    "art12_log_entries_verified": 3,
+    "art12_log_chain_valid": true,
+    "art12_log_chain_head_sha256": "601f64d6eb888763d1d37247c8882d1a15940882b6da89e2e8091507337d96b8",
+    "art12_log_retention_days": 365,
+    "art15_accuracy_score": 0.948,
+    "max_fine_exposure_eur": 15000000,
+    "retention_years": 10,
+    "annex_v_doc_sha256": "3fbd15a20cdfc65cba1d2cd9791ac5a35cc3fad2e2416bf728de08f6545bf4de",
+    "ai_act_pass": true
+  }
+}

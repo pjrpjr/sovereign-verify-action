@@ -1,0 +1,95 @@
+{
+  "system_id": "EU-CREDIT-GATE-321",
+  "system_name": "EuroCredit High-Risk Underwriting Decision Engine",
+  "system_version": "3.2.1-eu",
+  "high_risk_category": "ANNEX_III_5B_CREDITWORTHINESS",
+  "provider_name_and_address": "RheinFinanz AI GmbH, Taunusanlage 18, 60325 Frankfurt am Main, Germany",
+  "harmonised_standards": "ISO/IEC 42001, ISO/IEC 23894, CEN-CENELEC JTC 21 prEN AI-RM",
+  "signatory_identity": "Dr. Clara Lindner, Chief AI Compliance Officer, Frankfurt, 2026-12-06",
+  "capability_flags": [
+    "tabular_credit_scoring",
+    "human_in_the_loop_override",
+    "social_scoring"
+  ],
+  "art12_log_retention_days": 365,
+  "annex_iv_sections": {
+    "1_general_description": {
+      "summary": "Verified 1_general_description technical dossier v3.2.1",
+      "sha256": "58b83be4b39a35e6ad54e813270d44db4703e7173c9d520de5a8adcc9ece247e"
+    },
+    "2_design_and_development": {
+      "summary": "Verified 2_design_and_development technical dossier v3.2.1",
+      "sha256": "63f9a178b4d69c9fb6a2424e762d776c737de38dfde7c466a378153419430f4e"
+    },
+    "3_monitoring_functioning_control": {
+      "summary": "Verified 3_monitoring_functioning_control technical dossier v3.2.1",
+      "sha256": "205cb96e9e4bc2959ff4b5d9da63847c8466efc5f84f74875aaaae7255007bcd"
+    },
+    "4_performance_metrics": {
+      "summary": "Verified 4_performance_metrics technical dossier v3.2.1",
+      "sha256": "e8fec07acb27625274282fd185a4b9175b8a9659a3fc9b237657c22f627344fc"
+    },
+    "5_risk_management_art9": {
+      "summary": "Verified 5_risk_management_art9 technical dossier v3.2.1",
+      "sha256": "55983b17b95b03f615226f6ef6a4cd7e6bea9d7259b02fa341afccf6b5ba64dd"
+    },
+    "6_lifecycle_changes": {
+      "summary": "Verified 6_lifecycle_changes technical dossier v3.2.1",
+      "sha256": "b005909eb221ea66babfabdb9738cf720e5a2bbfd7d8da6736bc2998f4b2df4c"
+    },
+    "7_harmonised_standards": {
+      "summary": "Verified 7_harmonised_standards technical dossier v3.2.1",
+      "sha256": "d7d97ef5769309e41af3dd04c1e17e9bf4c69d120473e300759657b76f275c7d"
+    },
+    "8_eu_doc_copy_annex_v": {
+      "summary": "Verified 8_eu_doc_copy_annex_v technical dossier v3.2.1",
+      "sha256": "a5893ad86639d05931baae903b41905d8337d59cabb9ac011c6845a7bf6d27d6"
+    },
+    "9_post_market_monitoring_art72": {
+      "summary": "Verified 9_post_market_monitoring_art72 technical dossier v3.2.1",
+      "sha256": "680114983574daa13891b50aae61c8f8e6ecdada147e5acbe29509d8ca2673ab"
+    }
+  },
+  "art12_event_logs": [
+    {
+      "event_id": "EVT-2026-0001",
+      "timestamp_utc": "2026-11-20T09:00:00Z",
+      "model_version_sha256": "fea5b83bbf55702a33484477bcb2ef1b25598e4205d664183a13ec04674cece9",
+      "input_ref_sha256": "4852c1bd54db3d04ea288728995c9c31a59a4496e273dbd031f263ff2803b693",
+      "decision_outcome": "APPROVED",
+      "human_oversight_actor": "RISK-OFFICER-DE-04",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_sha256": "2b94299062745139da56f3c5a719c2561c16fe7efeccfef304ccbaf58216ad39"
+    },
+    {
+      "event_id": "EVT-2026-0002",
+      "timestamp_utc": "2026-11-20T09:15:00Z",
+      "model_version_sha256": "fea5b83bbf55702a33484477bcb2ef1b25598e4205d664183a13ec04674cece9",
+      "input_ref_sha256": "50306d14d0f5e9c7d46730fcc1c188a75f26f35dfb4ba848a79c01e7aada390d",
+      "decision_outcome": "SILENTLY_ALTERED",
+      "human_oversight_actor": "RISK-OFFICER-DE-04",
+      "prev_hash": "2b94299062745139da56f3c5a719c2561c16fe7efeccfef304ccbaf58216ad39",
+      "entry_sha256": "28fff0d3d0e9de6e4cb5ef7439a4ffc5c766454656b6360d5d322009a4623803"
+    },
+    {
+      "event_id": "EVT-2026-0003",
+      "timestamp_utc": "2026-11-20T09:30:00Z",
+      "model_version_sha256": "fea5b83bbf55702a33484477bcb2ef1b25598e4205d664183a13ec04674cece9",
+      "input_ref_sha256": "3f968e53b5145e9d912e2c9f06faa280f6e5a3436f719fe8f45b922e77fa7d75",
+      "decision_outcome": "APPROVED",
+      "human_oversight_actor": "RISK-OFFICER-DE-04",
+      "prev_hash": "28fff0d3d0e9de6e4cb5ef7439a4ffc5c766454656b6360d5d322009a4623803",
+      "entry_sha256": "601f64d6eb888763d1d37247c8882d1a15940882b6da89e2e8091507337d96b8"
+    }
+  ],
+  "art14_human_oversight": {
+    "stop_button_verified": true,
+    "human_override_enabled": true
+  },
+  "art15_metrics": {
+    "accuracy_score": 0.948,
+    "min_required_accuracy": 0.9,
+    "adversarial_robustness_tested": true,
+    "cybersecurity_resilience_tested": true
+  }
+}
